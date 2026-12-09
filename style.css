@@ -1,0 +1,25 @@
+body{
+    padding: 80px;
+    margin-top: 20px;
+}
+
+#top-bar{
+ display: flex;
+ justify-content: space-between;  
+ 
+ font-size: 25px;
+}
+
+
+header button{
+    width: auto;
+    padding: 5px;
+    border-radius: 5px;
+   
+    width: 100px;
+    
+    
+}
+header button:hover{
+    cursor: pointer;
+}
