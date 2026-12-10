@@ -23,3 +23,75 @@ header button{
 header button:hover{
     cursor: pointer;
 }
+#stats{
+    margin-top: 80px;
+    display: flex;
+    justify-content: center ;
+   
+    align-items: center;
+    gap: 50px;
+}
+.stat-item{
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  
+}
+
+.stat-item strong{
+    font-size: 1.5rem;
+}
+
+#type-display{
+
+    position: relative;
+    padding: 20px;
+    min-height: 100px;
+    border: 1px solid #e2e2e2;
+    margin-top: 20px;
+    border-radius: 10px;
+    background-color: #fafafa;
+    font-size: 1.3em;
+    color: #777;
+    cursor: text;
+    
+}
+
+
+#type-input{
+    position: absolute;
+    
+    opacity: 0;
+}
+
+#type-restart{
+
+    display: block;
+    margin-top: 15px;
+    margin-left: auto;
+    border-radius: 5px;
+    border: none;
+    padding: 8px 16px;
+    cursor: pointer;
+    background-color: #444;
+    color: #Fff;
+    
+}
+#type-restart:hover{
+    background-color: #222;
+}
+
+#text-container .correct{
+    color: green;
+}
+#text-container .incorrect{
+    color: red;
+}
+#text-container .active{
+
+    border-left: 2px solid black;
+}
+
+@keyframes blink{
+    50%{border-left-color: transparent;}
+}
