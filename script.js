@@ -30,6 +30,9 @@
 
 
     typeInput.addEventListener("input", ()=>{
+            if (!started){
+    startTimer();
+}
         const spans = textContainer.querySelectorAll("span");
         const typedChars= typeInput.value.split("");
         spans.forEach((span,index) =>{
@@ -54,3 +57,26 @@
         loadText(sampleText);
         typeInput.focus();
     });
+
+    const time=document.getElementById("stat-time");
+    let timeLeft=30;
+    let timerId=null;
+    let started=false;
+
+
+    function startTimer(){
+        started=true;
+        timerId=setInterval(()=>{
+            timeLeft--;
+            time.textContent=timeLeft + "s";
+
+            if (timeLeft<=0){
+                endTest();
+            }
+        }, 1000);
+    }
+
+    function endTest(){
+        clearInterval(timerId);
+        typeInput.disabled=true;
+    }
