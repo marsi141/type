@@ -35,11 +35,13 @@
 }
         const spans = textContainer.querySelectorAll("span");
         const typedChars= typeInput.value.split("");
+        let correctCount=0;
         spans.forEach((span,index) =>{
             span.classList.remove("correct", "incorrect", "active");
             if (index<typedChars.length){
                 if(typedChars[index]===span.textContent){
                     span.classList.add("correct");
+                    correctCount++;
                 }
                 else{
                     span.classList.add("incorrect");
@@ -49,13 +51,29 @@
                 span.classList.add("active");
             }
         });
+         const minutes= Math.max((Date.now()-startTime)/60000,1/60);
+    const wpmm=Math.round((correctCount/5)/minutes);
+    wpm.textContent=wpmm;
+     const accuracyy=typedChars.length===0?100:Math.round((correctCount/typedChars.length)*100);
+    accuracy.textContent=accuracyy+"%"
+    if (typedChars.length===sampleText.length){
+        endTest();
+    }
     });
 
 
     restartBtn.addEventListener("click", ()=>{
-        typeInput.value="";
-        loadText(sampleText);
-        typeInput.focus();
+        clearInterval(timerId);
+        timeLeft=30;
+        started=false;
+        startTime=0;
+      typeInput.disabled=false;
+      typeInput.value="";
+      time.textContent="30s";
+      wpm.textContent="0";
+      accuracy.textContent="100%";
+      loadText(sampleText);
+      typeInput.focus();
     });
 
     const time=document.getElementById("stat-time");
@@ -66,6 +84,7 @@
 
     function startTimer(){
         started=true;
+         startTime=Date.now();
         timerId=setInterval(()=>{
             timeLeft--;
             time.textContent=timeLeft + "s";
@@ -80,3 +99,12 @@
         clearInterval(timerId);
         typeInput.disabled=true;
     }
+
+    const wpm=document.getElementById("stat-wpm");
+    const accuracy=document.getElementById("stat-accuracy");
+    let startTime=0;
+    
+    
+   
+
+   ;
