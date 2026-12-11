@@ -95,3 +95,8 @@ header button:hover{
 @keyframes blink{
     50%{border-left-color: transparent;}
 }
+
+header button.active{
+        background-color: #444;
+        color: #fff;
+}

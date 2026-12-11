@@ -5,7 +5,33 @@
 
 
 
-    const sampleText="A quick brown fox jumps over the lazy dog";
+    
+    const wordList = ["the","be","to","of","and","a","in","that","have","it",
+                  "for","not","on","with","he","as","you","do","at","this",
+                  "but","his","by","from","they","we","say","her","she","or",
+                  "an","will","my","one","all","would","there","their","what","so",
+                  "up","out","if","about","who","get","which","go","me","when",
+                  "make","can","like","time","no","just","him","know","take","people",
+                  "into","year","your","good","some","could","them","see","other","than",
+                  "keyboard","practice","challenge","accuracy","sentence","computer","language","adventure",
+                  "beautiful","different","important","remember","question","together","something","tomorrow",
+                  "knowledge","telephone","wonderful","yesterday","development","experience","environment","community",
+                  "technology","programming","javascript","restaurant","imagination","communication","opportunity","understanding"];
+
+                  let mode="time";
+                  let duration=30;
+                  let wordCount=25;
+
+                  function generateText(){
+                    const count=mode==="time"? 200: wordCount;
+                    const words=[];
+                    for (let i=0;i<count;i++){
+                        const randomIndex=Math.floor(Math.random()* wordList.length);
+                        words.push(wordList[randomIndex]);
+                    }
+                        return words.join(" ");
+                  }
+                  let currentText=generateText();
     function loadText(text){
 
         textContainer.innerHTML="";
@@ -19,7 +45,7 @@
             textContainer.appendChild(span);
     });
     }
-    loadText(sampleText);
+    loadText(currentText);
 
     textDisplay.addEventListener("click", (e) =>{
 
@@ -56,25 +82,28 @@
     wpm.textContent=wpmm;
      const accuracyy=typedChars.length===0?100:Math.round((correctCount/typedChars.length)*100);
     accuracy.textContent=accuracyy+"%"
-    if (typedChars.length===sampleText.length){
+    if (typedChars.length===currentText.length){
         endTest();
     }
     });
 
 
-    restartBtn.addEventListener("click", ()=>{
+    function resetTest(){
         clearInterval(timerId);
-        timeLeft=30;
+        timeLeft=duration;
         started=false;
         startTime=0;
       typeInput.disabled=false;
       typeInput.value="";
-      time.textContent="30s";
+      time.textContent= mode==="time"? duration+"s":"-";
       wpm.textContent="0";
       accuracy.textContent="100%";
-      loadText(sampleText);
+      currentText=generateText();
+      loadText(currentText);
       typeInput.focus();
-    });
+      updateActive();
+    }
+    restartBtn.addEventListener("click",resetTest);
 
     const time=document.getElementById("stat-time");
     let timeLeft=30;
@@ -85,6 +114,7 @@
     function startTimer(){
         started=true;
          startTime=Date.now();
+         if(mode!=="time") return;
         timerId=setInterval(()=>{
             timeLeft--;
             time.textContent=timeLeft + "s";
@@ -107,4 +137,59 @@
     
    
 
-   ;
+   const topBtns=[
+    document.getElementById("top-1"),
+    document.getElementById("top-2"),
+    document.getElementById("top-3")
+   ];
+
+   const timeOptions=[15,30,60];
+   const wordOptions=[10,25,50];
+
+   function showOptions(){
+    topBtns.forEach((btn,i)=>{
+        btn.textContent=mode==="time"?timeOptions[i]+"s": wordOptions[i];
+    });
+   }
+
+
+document.getElementById("top-time").addEventListener("click",()=>{
+    mode="time";
+    duration=30;
+    showOptions();
+    resetTest();
+});
+document.getElementById("top-words").addEventListener("click",()=>{
+    mode="words";
+    wordCount=25;
+    showOptions();
+    resetTest();
+});
+
+topBtns.forEach((btn,i)=>{
+    btn.addEventListener("click",()=>{
+        if (mode==="time"){
+            duration=timeOptions[i];
+        }
+        else{
+            wordCount=wordOptions[i];
+        }
+        resetTest();
+    });
+});
+
+const timeBtn=document.getElementById("top-time");
+const wordsBtn=document.getElementById("top-words");
+
+function updateActive(){
+    timeBtn.classList.toggle("active",mode==="time");
+    wordsBtn.classList.toggle("active",mode==="words");
+    const selected=mode==="time" ? timeOptions.indexOf(duration): wordOptions.indexOf(wordCount);
+    topBtns.forEach((btn,i)=>{
+        btn.classList.toggle("active", i===selected);
+    });
+}
+
+updateActive();
+
+
