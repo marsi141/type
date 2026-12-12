@@ -61,6 +61,13 @@
 }
         const spans = textContainer.querySelectorAll("span");
         const typedChars= typeInput.value.split("");
+        if (typedChars.length>prevLength){
+            totalTyped++;
+            if(typedChars[typedChars.length-1]!==currentText[typedChars.length-1]){
+                totalErrors++;
+            }
+        }
+        prevLength=typedChars.length;
         let correctCount=0;
         spans.forEach((span,index) =>{
             span.classList.remove("correct", "incorrect", "active");
@@ -80,7 +87,7 @@
          const minutes= Math.max((Date.now()-startTime)/60000,1/60);
     const wpmm=Math.round((correctCount/5)/minutes);
     wpm.textContent=wpmm;
-     const accuracyy=typedChars.length===0?100:Math.round((correctCount/typedChars.length)*100);
+     const accuracyy=totalTyped===0?100: Math.round(((totalTyped-totalErrors)/totalTyped)*100);
     accuracy.textContent=accuracyy+"%"
     if (typedChars.length===currentText.length){
         endTest();
@@ -100,6 +107,9 @@
       accuracy.textContent="100%";
       currentText=generateText();
       loadText(currentText);
+      totalTyped=0;
+      totalErrors=0;
+      prevLength=0;
       
       result.style.display="none";
       document.getElementById("all").style.display="block";
@@ -134,14 +144,21 @@
         typeInput.disabled=true;
         resWpm.textContent=wpm.textContent;
         resAccuracy.textContent=accuracy.textContent;
-        result.hidden=false;
+        resultTimeoutId=setTimeout(()=>{
+
+            
         document.getElementById("all").style.display="none";
         document.getElementById("result").style.display="block";
+        },150);
+
     }
 
     const wpm=document.getElementById("stat-wpm");
     const accuracy=document.getElementById("stat-accuracy");
     let startTime=0;
+    let totalTyped=0;
+    let totalErrors=0;
+    let prevLength=0;
 
     
     
