@@ -9,6 +9,7 @@
 </head>
 <body>
     
+    <div id="all">
 
     <header id="top-bar">
         <div> typeflow</div>
@@ -24,15 +25,15 @@
 
     <section id="stats">
         <div class="stat-item">
-        <span id="wpm">Wpm</span>
+        <span id="wpm">Wpm:</span>
         <strong id="stat-wpm">0</strong>
         </div>
         <div class="stat-item">
-        <span id="accuracy">Accuracy</span>
+        <span id="accuracy">Accuracy:</span>
         <strong id="stat-accuracy">100%</strong>
         </div>
         <div class="stat-item">
-        <span id="time"> Time Left</span>
+        <span id="time"> Time Left:</span>
         <strong id="stat-time">30s</strong>
         </div>
        
@@ -45,8 +46,17 @@
                 Restart
             </button>
         </div>
+</div>
+<section id="result">
 
-
+    <h1 id="res-h1">Test Complete</h1>
+    <div id="res-all">
+    <div class="res-item"><span>WPM: </span><strong id="res-wpm">     0</strong></div>
+    <div class="res-item"><span>WPM: </span><strong id="res-accuracy">     100%</strong></div>
+    
+    <button id="res-again">Try Again</button>
+    </div>
+</section>
 
 
     <script src="script.js"></script>

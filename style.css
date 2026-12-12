@@ -76,6 +76,7 @@ header button:hover{
     background-color: #444;
     color: #Fff;
     
+    
 }
 #type-restart:hover{
     background-color: #222;
@@ -99,4 +100,69 @@ header button:hover{
 header button.active{
         background-color: #444;
         color: #fff;
+}
+
+body.dark{
+    background-color: #1b1b1f;
+    color: #e8e8e8;
+}
+
+body.dark #type-display{
+    background-color: #25252b;
+    color: #8b8b95;
+    border-color: #3a3a42;
+}
+
+body.dark header button{
+    background-color: #25252b;
+    color: #8b8b95;
+    border: 1px solid #3a3a42;
+}
+
+body.dark header button.active{
+    background-color: #6b6b78;
+    color: #fff;
+}
+#body.dark #text-container .correct{
+    color: #5fd38d;
+}
+
+#body.dark #text-container .incorrect{
+    color: #ff6b6b;
+    background-color: #3a2326;
+}
+
+body.dark #text-container .active{
+    border-left-color: #e8e8e8;
+}
+
+#res-all{
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    font-size: 1.1em;
+}
+#res-h1{
+    text-align: center;
+}
+#res-again{
+    border-radius: 5px;
+    background-color: #1b1b1f;
+    color: rgb(165, 165, 1);
+   
+    font-size: 30px;
+  
+    
+}
+#res-again:hover{
+    cursor: pointer;
+    background-color: #25252b;
+}
+#result{
+    font-size: 2em;
+    color: rgb(165, 165, 1);
+    display: none;
+}
+.stat-item{
+    font-size: 1.5em;
 }

@@ -100,8 +100,12 @@
       accuracy.textContent="100%";
       currentText=generateText();
       loadText(currentText);
+      
+      result.style.display="none";
+      document.getElementById("all").style.display="block";
       typeInput.focus();
       updateActive();
+      
     }
     restartBtn.addEventListener("click",resetTest);
 
@@ -128,11 +132,17 @@
     function endTest(){
         clearInterval(timerId);
         typeInput.disabled=true;
+        resWpm.textContent=wpm.textContent;
+        resAccuracy.textContent=accuracy.textContent;
+        result.hidden=false;
+        document.getElementById("all").style.display="none";
+        document.getElementById("result").style.display="block";
     }
 
     const wpm=document.getElementById("stat-wpm");
     const accuracy=document.getElementById("stat-accuracy");
     let startTime=0;
+
     
     
    
@@ -192,4 +202,25 @@ function updateActive(){
 
 updateActive();
 
+const themeBtn=document.getElementById("top-mode");
+themeBtn.addEventListener("click",()=>{
+    document.body.classList.toggle("dark");
+    const isDark=document.body.classList.contains("dark");
+    themeBtn.textContent= isDark? "Light":"Dark";
+    localStorage.setItem("theme", isDark? "dark":"light");
+    typeInput.focus();
+});
 
+if (localStorage.getItem("theme")==="dark"){
+    document.body.classList.add("dark");
+    themeBtn.textContent="Light";
+}
+
+const result=document.getElementById("result");
+const resWpm=document.getElementById("res-wpm");
+const resAccuracy=document.getElementById("res-accuracy");
+const resAgain=document.getElementById("res-again");
+
+resAgain.addEventListener("click", resetTest);
+   
+    
